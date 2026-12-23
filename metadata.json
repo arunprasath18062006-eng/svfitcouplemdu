@@ -1,0 +1,6 @@
+{
+  "name": "SV FITCOUPLE MDU",
+  "description": "Personal wellness, nutrition, and fitness coaching with Seetha and Vinoth in Madurai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Luxury Palette */
+  --color-obsidian: #0D1110;
+  --color-obsidian-card: #151C19;
+  --color-obsidian-border: #28332E;
+  --color-emerald-deep: #173E2D;
+  --color-emerald-hover: #1F523C;
+  --color-emerald-medium: #285B42;
+  --color-emerald-medium-card: #1F4A36;
+  --color-emerald-medium-border: #3B7D5D;
+  --color-sage-light: #E8F3EC;
+  --color-sage-border: #C8DFCF;
+  --color-champagne: #E5C76B;
+  --color-champagne-dark: #7D5D14;
+  --color-champagne-soft: #F5EBD0;
+  --color-ivory: #FAF8F4;
+  --color-ivory-warm: #F2EDE3;
+  --color-ivory-border: #E2DACB;
+  --color-charcoal: #181D1B;
+  --color-muted: #555E5A;
+  --color-muted-light: #B8C0BC;
+  --color-pure-white: #FFFFFF;
+
+  /* Fresh Leaf & Botanical Accents */
+  --color-leaf-bg: #74C043;
+  --color-leaf-border: #579E2E;
+  --color-leaf-card-top: #F2FBEB;
+  --color-leaf-card-mid: #E4F5D7;
+  --color-leaf-card-bot: #D4EEBF;
+  --color-leaf-stroke: #3E841D;
+  --color-leaf-deep: #2E6F1A;
+  --color-leaf-bright: #5CB83C;
+  --color-forest-bg: #1B4326;
+  --color-forest-top: #16381F;
+  --color-forest-bot: #122D1A;
+  --color-coaching-bg: #381A0E;
+  --color-coaching-edge: #1D3B16;
+  --color-coaching-quote: #162D18;
+
+  /* Font Families */
+  --font-brand: "Cinzel", "Noto Sans Tamil", Georgia, serif;
+  --font-editorial: "Playfair Display", "Noto Sans Tamil", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", sans-serif;
+  --font-headline: "Manrope", "Noto Sans Tamil", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Tamil", sans-serif;
+  --font-label: "Plus Jakarta Sans", "Noto Sans Tamil", sans-serif;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-gutter-2xl: 48px;
+  --spacing-section-sm: 64px;
+  --spacing-section-lg: 96px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+@layer base {
+  :root {
+    --header-height: 76px;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --header-height: 132px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-height: 162px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #181D1B;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E5C76B;
+    outline-offset: 2px;
+  }
+}
+
+/* Luxury Motion Keyframes */
+@keyframes heroFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grandKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.8%, 0.5%, 0);
+  }
+}
+
+@keyframes goldenShimmer {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(229, 199, 107, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(229, 199, 107, 0.48);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeSlide 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 90ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 260ms;
+}
+
+.animate-grand-bg {
+  animation: grandKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-golden-shimmer {
+  animation: goldenShimmer 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.lift-card {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.lift-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -12px rgba(13, 17, 16, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-in,
+  .animate-grand-bg,
+  .animate-golden-shimmer,
+  .animate-float-slow,
+  .animate-glow-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .lift-card:hover {
+    transform: none !important;
+  }
+}
